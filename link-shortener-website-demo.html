@@ -1,0 +1,1334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>HB Link 99 — Short Links. Serious Earnings.</title>
+<meta name="description" content="HB Link 99 is a premium link shortener for publishers. Shorten links, share them anywhere, and earn on every paid view with fast Binance Pay and USDT payouts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05070f; --bg2:#0a0e1f; --card:rgba(255,255,255,.045); --card2:rgba(255,255,255,.07);
+  --line:rgba(255,255,255,.1); --text:#f4f6ff; --muted:#9aa3c0; --muted2:#6e7799;
+  --gold:#ffc531; --gold2:#ff8a00; --cyan:#22d3ee; --violet:#8b5cf6; --pink:#ec4899; --green:#34d399;
+  --grad:linear-gradient(92deg,#ffc531,#ff8a00 38%,#ec4899 72%,#8b5cf6);
+  --grad2:linear-gradient(92deg,#22d3ee,#8b5cf6,#ec4899);
+  --r:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));line-height:1.55}
+h1,h2,h3,.sora{font-family:Sora,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;min-height:44px}
+input,select{font-family:inherit;min-height:48px}
+::selection{background:#ffc531;color:#111}
+
+/* ---------- background fx ---------- */
+.fx{position:fixed;left:0;top:0;width:100%;height:100%;z-index:-2;overflow:hidden;background:
+  radial-gradient(900px 500px at 85% -5%,rgba(139,92,246,.28),transparent 60%),
+  radial-gradient(800px 480px at -10% 18%,rgba(34,211,238,.16),transparent 60%),
+  radial-gradient(700px 500px at 50% 115%,rgba(255,138,0,.14),transparent 60%),
+  linear-gradient(180deg,#05070f,#070a18 45%,#05070f)}
+.fx::after{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 55% at 50% 0%,#000 30%,transparent 75%);
+          mask-image:radial-gradient(ellipse 90% 55% at 50% 0%,#000 30%,transparent 75%)}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:float 11s ease-in-out infinite alternate}
+@keyframes float{from{transform:translateY(-18px)}to{transform:translateY(26px)}}
+@media (prefers-reduced-motion:reduce){.orb,.ticker-track,.shine::after{animation:none!important}html{scroll-behavior:auto}}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+section{padding-top:84px;padding-bottom:8px}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);background:rgba(5,7,15,.72);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:26px;height:68px}
+.logo{display:flex;align-items:center;gap:11px;font-family:Sora;font-weight:800;font-size:20px;letter-spacing:-.02em;white-space:nowrap}
+.logo-mark{width:40px;height:40px;border-radius:12px;background:var(--grad);display:grid;place-items:center;
+  font-size:17px;color:#14100a;box-shadow:0 8px 26px rgba(255,138,0,.45);position:relative;overflow:hidden}
+.logo span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.demo-pill{font-size:10px;font-weight:800;letter-spacing:.14em;padding:4px 9px;border-radius:99px;
+  border:1px solid rgba(255,197,49,.5);color:var(--gold);background:rgba(255,197,49,.08)}
+.nav-links{display:flex;gap:24px;margin-left:auto;font-weight:600;font-size:15px;color:var(--muted)}
+.nav-links a{padding:10px 2px}
+.nav-links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:14px;
+  padding:13px 24px;font-weight:800;font-size:15px;position:relative;overflow:hidden;transition:transform .18s,box-shadow .18s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:var(--grad);color:#1a1206;box-shadow:0 10px 32px rgba(255,138,0,.4)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(255,138,0,.55)}
+.btn-ghost{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:rgba(255,255,255,.3)}
+.shine::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-22deg);
+  animation:sweep 3.4s ease-in-out infinite}
+@keyframes sweep{0%,55%{left:-80%}85%,100%{left:135%}}
+.nav-cta{display:flex;gap:10px;margin-left:6px}
+.nav-cta .btn{padding:11px 20px}
+
+/* ---------- ticker ---------- */
+.ticker{border-bottom:1px solid var(--line);background:rgba(255,255,255,.025);overflow:hidden;padding:10px 0}
+.ticker-track{display:flex;gap:52px;width:max-content;animation:tick 30s linear infinite;font-weight:700;font-size:13.5px;color:var(--muted);white-space:nowrap}
+.ticker-track b{color:var(--gold)}
+.ticker-track i{color:var(--green);font-style:normal}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- hero ---------- */
+.hero{padding-top:76px;padding-bottom:30px;text-align:center;position:relative}
+.badge{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);
+  background:var(--card);font-size:13.5px;font-weight:700;color:var(--muted)}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.hero h1{font-size:clamp(42px,8.4vw,86px);line-height:1.02;font-weight:800;letter-spacing:-.03em;margin:26px auto 20px;max-width:900px}
+.hero h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 30px rgba(255,138,0,.35))}
+.hero h1 .c{background:var(--grad2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{font-size:clamp(16px,2.4vw,20px);color:var(--muted);max-width:680px;margin:0 auto;font-weight:500}
+.hero p.sub b{color:#fff}
+
+/* shortener card */
+.short-card{max-width:860px;margin:44px auto 0;text-align:left;border-radius:26px;padding:10px;position:relative;
+  background:linear-gradient(160deg,rgba(255,197,49,.55),rgba(236,72,153,.35) 45%,rgba(139,92,246,.5));
+  box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 70px rgba(139,92,246,.22)}
+.short-inner{background:#0b0f22;border-radius:18px;padding:26px}
+.short-row{display:flex;gap:12px}
+.field{flex:1;min-width:0;display:flex;align-items:center;gap:11px;background:rgba(255,255,255,.05);
+  border:1px solid var(--line);border-radius:15px;padding:0 16px;transition:border-color .2s,box-shadow .2s}
+.field:focus-within{border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,197,49,.14)}
+.field svg{flex:none;color:var(--muted2)}
+.field input{flex:1;background:none;border:0;outline:0;color:#fff;font-size:16px;font-weight:600;min-width:0}
+.field input::placeholder{color:var(--muted2);font-weight:500}
+.short-btn{border-radius:15px;padding:0 34px;font-size:16.5px}
+.alias-row{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}
+.alias-row .field{flex:1 1 240px}
+.alias-prefix{color:var(--gold);font-weight:800;font-size:15px;white-space:nowrap}
+.hint{font-size:13px;color:var(--muted2);margin-top:14px;display:flex;gap:16px;flex-wrap:wrap;font-weight:600}
+.hint span{display:inline-flex;gap:6px;align-items:center}
+.hint svg{color:var(--green)}
+.err{display:none;margin-top:14px;padding:12px 16px;border-radius:12px;font-weight:700;font-size:14.5px;
+  background:rgba(236,72,153,.12);border:1px solid rgba(236,72,153,.45);color:#fda4c8}
+.result{display:none;margin-top:18px;border-radius:16px;padding:18px;
+  background:linear-gradient(120deg,rgba(52,211,153,.13),rgba(34,211,238,.09));border:1px solid rgba(52,211,153,.45)}
+.result.show{display:block;animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.result small{color:var(--green);font-weight:800;letter-spacing:.1em;font-size:11px}
+.result-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}
+.result-link{font-family:Sora;font-weight:800;font-size:clamp(18px,3.4vw,25px);color:#fff;word-break:break-all}
+.result .btn{padding:11px 18px;font-size:14px;border-radius:12px}
+.result-meta{color:var(--muted);font-size:13.5px;margin-top:10px;font-weight:600;word-break:break-all}
+
+/* hero stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:980px;margin:52px auto 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 14px;backdrop-filter:blur(8px)}
+.stat b{font-family:Sora;font-size:clamp(25px,4vw,36px);font-weight:800;display:block;letter-spacing:-.02em}
+.stat:nth-child(1) b{color:var(--gold)} .stat:nth-child(2) b{color:var(--cyan)}
+.stat:nth-child(3) b{color:var(--pink)} .stat:nth-child(4) b{color:var(--green)}
+.stat span{color:var(--muted);font-size:13.5px;font-weight:700}
+.pay-strip{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:34px;align-items:center}
+.pay-strip em{font-style:normal;color:var(--muted2);font-weight:700;font-size:13px;letter-spacing:.08em}
+.pay-chip{padding:10px 20px;border-radius:99px;border:1px solid var(--line);background:var(--card);
+  font-family:Sora;font-weight:700;font-size:15px;display:inline-flex;gap:9px;align-items:center}
+.pay-chip i{width:9px;height:9px;border-radius:50%;display:block}
+
+/* ---------- section heads ---------- */
+.kicker{display:inline-block;font-weight:800;font-size:12.5px;letter-spacing:.16em;color:var(--gold);
+  padding:7px 14px;border:1px solid rgba(255,197,49,.4);border-radius:99px;background:rgba(255,197,49,.07)}
+.sec-head{text-align:center;max-width:720px;margin:0 auto 46px}
+.sec-head h2{font-size:clamp(30px,5vw,48px);font-weight:800;letter-spacing:-.025em;line-height:1.12;margin:18px 0 12px}
+.sec-head h2 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-head p{color:var(--muted);font-size:17px;font-weight:500}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px 28px;position:relative;overflow:hidden}
+.step::before{content:attr(data-n);position:absolute;right:14px;top:-14px;font-family:Sora;font-weight:800;
+  font-size:104px;color:rgba(255,255,255,.05);line-height:1}
+.step .ic{width:58px;height:58px;border-radius:17px;display:grid;place-items:center;margin-bottom:20px;color:#14100a}
+.step h3{font-size:21px;margin-bottom:9px}
+.step p{color:var(--muted);font-weight:500;font-size:15.5px}
+
+/* ---------- rates + calculator ---------- */
+.two{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:stretch}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px;backdrop-filter:blur(8px)}
+.panel h3{font-size:22px;margin-bottom:6px}
+.panel .p-sub{color:var(--muted);font-size:14.5px;font-weight:600;margin-bottom:22px}
+.rate-row{display:flex;align-items:center;gap:14px;padding:13px 4px;border-bottom:1px solid rgba(255,255,255,.06)}
+.rate-row:last-child{border-bottom:0}
+.flag{width:42px;height:42px;border-radius:12px;background:var(--card2);border:1px solid var(--line);
+  display:grid;place-items:center;font-weight:800;font-family:Sora;font-size:13px;flex:none}
+.rate-row .cn{font-weight:700;flex:1}
+.rate-row .cn small{display:block;color:var(--muted2);font-weight:600;font-size:12.5px}
+.rate-bar{width:110px;height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;flex:none}
+.rate-bar i{display:block;height:100%;border-radius:99px;background:var(--grad)}
+.rate-val{font-family:Sora;font-weight:800;font-size:18px;color:var(--gold);min-width:74px;text-align:right}
+.rate-val small{color:var(--muted2);font-size:11.5px;font-family:Manrope;font-weight:700}
+
+.calc-out{text-align:center;border-radius:20px;padding:26px 18px;margin:22px 0;
+  background:linear-gradient(140deg,rgba(255,197,49,.14),rgba(236,72,153,.1),rgba(139,92,246,.14));
+  border:1px solid rgba(255,197,49,.35)}
+.calc-out small{font-weight:800;letter-spacing:.12em;font-size:11.5px;color:var(--muted)}
+.calc-out .big{font-family:Sora;font-size:clamp(42px,7vw,58px);font-weight:800;line-height:1.05;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.calc-out .per{color:var(--muted);font-weight:700;font-size:14.5px}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label.lab{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.04em;display:block;margin-bottom:8px}
+select.sel{width:100%;background:#12172e;border:1px solid var(--line);border-radius:13px;color:#fff;
+  padding:0 14px;font-weight:700;font-size:15.5px;outline:0}
+input[type=range]{width:100%;accent-color:var(--gold);height:44px;cursor:pointer}
+.range-val{font-family:Sora;font-weight:800;font-size:19px;color:#fff}
+.range-val small{color:var(--muted);font-family:Manrope;font-size:13px;font-weight:700}
+
+/* ---------- dashboard ---------- */
+.dash{border-radius:28px;padding:9px;background:linear-gradient(150deg,rgba(34,211,238,.5),rgba(139,92,246,.45),rgba(236,72,153,.4));
+  box-shadow:0 34px 90px rgba(0,0,0,.55),0 0 80px rgba(139,92,246,.18)}
+.dash-in{background:#090d1e;border-radius:21px;overflow:hidden}
+.dash-top{display:flex;align-items:center;gap:14px;padding:18px 24px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.dash-top .who{display:flex;align-items:center;gap:12px;font-weight:800}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--grad2);display:grid;place-items:center;
+  font-family:Sora;font-weight:800;color:#fff}
+.dash-top .who small{display:block;color:var(--muted);font-weight:600;font-size:12.5px}
+.balance-chip{margin-left:auto;text-align:right}
+.balance-chip small{color:var(--muted);font-weight:700;font-size:12px;letter-spacing:.08em}
+.balance-chip b{display:block;font-family:Sora;font-size:26px;color:var(--green)}
+.tabs{display:flex;gap:8px;padding:16px 24px 0;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:12px;
+  padding:11px 20px;font-weight:800;font-size:14.5px}
+.tab.on{background:var(--grad);color:#1a1206;border-color:transparent;box-shadow:0 8px 24px rgba(255,138,0,.35)}
+.tab-pane{display:none;padding:24px}
+.tab-pane.on{display:block;animation:pop .3s ease}
+.mini-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:20px}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:18px}
+.mini small{color:var(--muted);font-weight:700;font-size:12.5px}
+.mini b{display:block;font-family:Sora;font-size:25px;margin-top:3px}
+.mini .up{color:var(--green);font-size:12.5px;font-weight:800}
+.chart-box{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:20px}
+.chart-box h4{font-family:Sora;font-size:16px;margin-bottom:4px}
+.chart-box p{color:var(--muted2);font-size:13px;font-weight:600;margin-bottom:12px}
+.link-row{display:flex;align-items:center;gap:14px;padding:15px 6px;border-bottom:1px solid rgba(255,255,255,.06);flex-wrap:wrap}
+.link-row:last-child{border-bottom:0}
+.link-row .u{flex:1;min-width:200px}
+.link-row .u b{font-family:Sora;font-size:16px;color:var(--cyan)}
+.link-row .u small{display:block;color:var(--muted2);font-weight:600;word-break:break-all;font-size:13px}
+.link-row .n{text-align:right;min-width:86px}
+.link-row .n b{font-family:Sora;font-size:17px;display:block}
+.link-row .n small{color:var(--muted2);font-weight:700;font-size:12px}
+.copy-mini{border:1px solid var(--line);background:var(--card2);color:#fff;border-radius:11px;padding:10px 16px;font-weight:800;font-size:13.5px}
+.copy-mini:hover{border-color:var(--gold);color:var(--gold)}
+.wd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:20px}
+.wd{border:1px solid var(--line);background:var(--card);border-radius:17px;padding:20px;text-align:left;color:var(--text);width:100%}
+.wd.on{border-color:var(--gold);background:rgba(255,197,49,.09);box-shadow:0 0 0 3px rgba(255,197,49,.15)}
+.wd b{font-family:Sora;font-size:17px;display:block;margin-bottom:4px}
+.wd span{color:var(--muted);font-size:13.5px;font-weight:600}
+.wd-form{display:flex;gap:12px;flex-wrap:wrap}
+.wd-form .field{flex:1 1 220px}
+.wd-note{color:var(--muted);font-size:14px;font-weight:600;margin-top:16px}
+.wd-note b{color:var(--green)}
+
+/* ---------- interstitial preview ---------- */
+.inter-wrap{display:grid;grid-template-columns:.92fr 1.08fr;gap:34px;align-items:center}
+.inter-copy h2{font-size:clamp(29px,4.6vw,44px);font-weight:800;letter-spacing:-.025em;line-height:1.14;margin:18px 0 14px}
+.inter-copy h2 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.inter-copy p{color:var(--muted);font-size:16.5px;font-weight:500;margin-bottom:20px}
+.check-list{list-style:none;display:grid;gap:13px}
+.check-list li{display:flex;gap:12px;font-weight:600;color:#d7dbf2}
+.check-list svg{flex:none;color:var(--green);margin-top:3px}
+.browser{border-radius:24px;border:1px solid var(--line);background:#0b0f22;overflow:hidden;
+  box-shadow:0 34px 80px rgba(0,0,0,.55)}
+.browser-bar{display:flex;align-items:center;gap:8px;padding:13px 16px;background:rgba(255,255,255,.04);border-bottom:1px solid var(--line)}
+.bdot{width:12px;height:12px;border-radius:50%}
+.url-pill{flex:1;margin-left:8px;background:rgba(255,255,255,.06);border-radius:9px;padding:8px 14px;
+  font-size:13.5px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.url-pill b{color:#fff}
+.inter-body{padding:30px 26px;text-align:center}
+.ad-box{border:1.5px dashed rgba(255,197,49,.5);border-radius:18px;padding:30px 18px;margin-bottom:24px;
+  background:linear-gradient(140deg,rgba(255,197,49,.09),rgba(236,72,153,.07))}
+.ad-box small{letter-spacing:.18em;font-weight:800;font-size:11px;color:var(--gold)}
+.ad-box h4{font-family:Sora;font-size:23px;margin:8px 0 5px}
+.ad-box p{color:var(--muted);font-size:14px;font-weight:600}
+.count-ring{width:86px;height:86px;margin:0 auto 16px;position:relative}
+.count-ring svg{transform:rotate(-90deg)}
+.count-num{position:absolute;inset:0;display:grid;place-items:center;font-family:Sora;font-weight:800;font-size:30px}
+.inter-body .dest{color:var(--muted);font-weight:600;font-size:14.5px;margin-bottom:18px;word-break:break-all}
+.get-link{width:100%;font-size:17px;padding:17px;border-radius:16px}
+.get-link:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.get-link:disabled::after{display:none}
+
+/* ---------- features ---------- */
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px 27px;transition:transform .2s,border-color .2s}
+.feat:hover{transform:translateY(-5px);border-color:rgba(255,197,49,.45)}
+.feat .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;margin-bottom:18px}
+.feat h3{font-size:19.5px;margin-bottom:8px}
+.feat p{color:var(--muted);font-weight:500;font-size:15px}
+
+
+/* ---------- VIP program + trust ---------- */
+.vip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.tier{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:32px 28px;display:flex;flex-direction:column}
+.tier h3{font-size:15px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.tier .boost{font-family:Sora;font-size:42px;font-weight:800;line-height:1.1;margin:14px 0 4px}
+.tier .unlock{color:var(--muted);font-weight:600;font-size:14.5px;margin-bottom:22px}
+.tier ul{list-style:none;display:grid;gap:12px;margin-bottom:28px}
+.tier li{display:flex;gap:11px;font-weight:600;color:#d7dbf2;font-size:15px}
+.tier li svg{flex:none;color:var(--green);margin-top:3px}
+.tier .btn{margin-top:auto;width:100%}
+.tier.vip{position:relative;background:linear-gradient(165deg,rgba(255,197,49,.14),rgba(236,72,153,.09),rgba(139,92,246,.12));border:1.5px solid rgba(255,197,49,.65);box-shadow:0 26px 70px rgba(0,0,0,.5),0 0 60px rgba(255,138,0,.18)}
+.tier.vip .boost{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vip-tag{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--grad);color:#1a1206;font-weight:800;font-size:12px;letter-spacing:.12em;padding:7px 18px;border-radius:99px;white-space:nowrap;box-shadow:0 10px 26px rgba(255,138,0,.45)}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.trust div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center}
+.trust b{font-family:Sora;display:block;font-size:16px;margin-bottom:4px}
+.trust span{color:var(--muted);font-weight:600;font-size:13.5px}
+@media(max-width:920px){.vip-grid{grid-template-columns:1fr}.trust{grid-template-columns:1fr 1fr}.tier.vip{order:-1;margin-top:14px}}
+@media(max-width:580px){.trust{grid-template-columns:1fr}}
+
+/* referral */
+.ref{border-radius:28px;padding:clamp(30px,5vw,52px);text-align:center;position:relative;overflow:hidden;
+  background:linear-gradient(130deg,#2a1503,#3b0f2e 48%,#160b38);border:1px solid rgba(255,197,49,.4)}
+.ref::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 260px at 50% -40%,rgba(255,197,49,.35),transparent 65%)}
+.ref>*{position:relative}
+.ref h2{font-size:clamp(28px,5vw,46px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.ref h2 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ref p{color:#cfd4ee;max-width:620px;margin:14px auto 26px;font-size:16.5px;font-weight:500}
+.ref-link{display:flex;gap:11px;max-width:560px;margin:0 auto;flex-wrap:wrap}
+.ref-link .field{background:rgba(0,0,0,.35)}
+
+/* faq */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.faq-q{width:100%;background:none;border:0;color:#fff;text-align:left;padding:20px 24px;
+  font-weight:800;font-size:16.5px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq-q .chev{flex:none;width:32px;height:32px;border-radius:10px;background:var(--card2);display:grid;place-items:center;transition:transform .25s;color:var(--gold)}
+.faq-item.open .chev{transform:rotate(180deg)}
+.faq-a{display:none;padding:0 24px 22px;color:var(--muted);font-weight:500;font-size:15.5px}
+.faq-item.open .faq-a{display:block}
+
+/* cta + footer */
+.cta{text-align:center;padding:70px 24px;border-radius:30px;margin-top:20px;
+  background:radial-gradient(700px 340px at 50% 0%,rgba(139,92,246,.32),transparent 65%),var(--card);
+  border:1px solid var(--line)}
+.cta h2{font-size:clamp(30px,5.6vw,54px);font-weight:800;letter-spacing:-.025em;line-height:1.1}
+.cta h2 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cta p{color:var(--muted);font-size:17px;margin:16px auto 30px;max-width:560px;font-weight:500}
+footer{margin-top:90px;border-top:1px solid var(--line);padding:52px 0 40px;background:rgba(255,255,255,.02)}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px}
+.foot p{color:var(--muted);font-size:14.5px;font-weight:500;margin-top:14px;max-width:300px}
+.foot h5{font-family:Sora;font-size:15px;margin-bottom:16px}
+.foot ul{list-style:none;display:grid;gap:11px}
+.foot ul a{color:var(--muted);font-weight:600;font-size:14.5px;padding:3px 0;display:inline-block}
+.foot ul a:hover{color:var(--gold)}
+.foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:44px;padding-top:24px;
+  border-top:1px solid rgba(255,255,255,.06);color:var(--muted2);font-size:13.5px;font-weight:600}
+
+/* modal + toast */
+.modal-bg{display:none;position:fixed;inset:0;z-index:90;background:rgba(3,4,10,.78);backdrop-filter:blur(8px);
+  place-items:center;padding:18px}
+.modal-bg.show{display:grid}
+.modal{width:min(440px,100%);background:#0c1024;border:1px solid rgba(255,197,49,.35);border-radius:26px;padding:34px 30px;
+  box-shadow:0 40px 100px rgba(0,0,0,.7);animation:pop .3s cubic-bezier(.2,1.4,.4,1);position:relative}
+.modal h3{font-size:26px;text-align:center}
+.modal .m-sub{text-align:center;color:var(--muted);font-weight:600;font-size:14.5px;margin:8px 0 24px}
+.modal .field{margin-bottom:12px}
+.modal .btn{width:100%;padding:16px;font-size:16px;border-radius:15px;margin-top:4px}
+.m-close{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);
+  background:var(--card2);color:#fff;font-size:17px}
+.m-switch{text-align:center;margin-top:18px;color:var(--muted);font-weight:600;font-size:14.5px}
+.m-switch button{background:none;border:0;color:var(--gold);font-weight:800;font-size:14.5px;padding:6px 4px}
+.bonus-note{text-align:center;margin-top:16px;padding:12px;border-radius:13px;font-weight:800;font-size:14px;
+  background:rgba(52,211,153,.11);border:1px solid rgba(52,211,153,.4);color:#7ef0c3}
+.toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,90px);z-index:99;background:#131a36;border:1px solid rgba(52,211,153,.55);color:#fff;
+  font-weight:800;font-size:15px;padding:15px 24px;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.6);
+  transition:transform .35s cubic-bezier(.2,1.3,.4,1);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+
+/* ---------- payments / tracker / leaderboard / tools ---------- */
+.pay-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}
+.pay-stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 18px;text-align:center}
+.pay-stat b{font-family:Sora;font-size:clamp(24px,3.6vw,34px);display:block}
+.pay-stat span{color:var(--muted);font-weight:700;font-size:13px}
+.chips{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-bottom:26px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:99px;padding:11px 20px;font-weight:800;font-size:14px}
+.chip.on{background:var(--grad);color:#1a1206;border-color:transparent}
+.proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.proof{background:linear-gradient(165deg,rgba(255,255,255,.065),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:22px;padding:22px;position:relative;overflow:hidden}
+.proof::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--grad)}
+.proof-top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.proof-av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:Sora;font-weight:800;color:#fff;flex:none}
+.proof-top b{display:block;font-size:15.5px}
+.proof-top small{color:var(--muted2);font-weight:700;font-size:12.5px}
+.paid-badge{margin-left:auto;background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.5);color:#7ef0c3;font-weight:800;font-size:12px;padding:6px 12px;border-radius:99px;white-space:nowrap}
+.proof-amt{font-family:Sora;font-size:36px;font-weight:800;color:var(--green);line-height:1}
+.proof-method{font-weight:800;color:#fff;margin-top:7px;font-size:15px}
+.proof-rows{border-top:1.5px dashed rgba(255,255,255,.16);margin-top:17px;padding-top:15px;display:grid;gap:9px;font-size:13.5px}
+.proof-rows div{display:flex;justify-content:space-between;gap:12px}
+.proof-rows span{color:var(--muted2);font-weight:700}
+.proof-rows b{font-weight:800;text-align:right;word-break:break-all}
+.tx-copy{background:none;border:0;color:var(--cyan);font-weight:800;font-size:13px;padding:2px 0;min-height:28px}
+.demo-note{text-align:center;color:var(--muted);font-weight:600;font-size:14px;max-width:760px;margin:24px auto 0}
+.demo-note b{color:var(--gold)}
+.track-wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:18px;align-items:start}
+.track-search{display:flex;gap:11px;flex-wrap:wrap}
+.track-search .field{flex:1 1 220px}
+.track-card{margin-top:22px;border:1px solid rgba(255,197,49,.35);border-radius:20px;padding:24px;background:linear-gradient(150deg,rgba(255,197,49,.08),rgba(139,92,246,.07))}
+.track-head{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.track-head small{color:var(--muted);font-weight:800;letter-spacing:.08em;font-size:11.5px}
+.track-head h4{font-family:Sora;font-size:25px;margin-top:3px}
+.track-amt{font-family:Sora;font-size:34px;font-weight:800;color:var(--green);text-align:right}
+.track-amt small{display:block;color:var(--muted);font-family:Manrope;font-size:12.5px;letter-spacing:0}
+.progress{height:12px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;margin:22px 0 8px}
+.progress i{display:block;height:100%;border-radius:99px;background:var(--grad);transition:width .7s cubic-bezier(.2,1,.3,1)}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.tstep{text-align:center;color:var(--muted2);font-weight:700;font-size:12.5px;line-height:1.35}
+.tstep .tdot{width:38px;height:38px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;background:var(--card2);border:2px solid var(--line);font-family:Sora;font-weight:800;color:var(--muted)}
+.tstep.done{color:#d7dbf2}.tstep.done .tdot{background:var(--grad);color:#1a1206;border-color:transparent}
+.tstep.now{color:var(--gold)}.tstep.now .tdot{border-color:var(--gold);color:var(--gold);box-shadow:0 0 0 5px rgba(255,197,49,.14)}
+.track-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.track-meta div{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:14px;padding:14px}
+.track-meta small{color:var(--muted2);font-weight:800;font-size:11.5px;letter-spacing:.06em}
+.track-meta b{display:block;margin-top:3px;font-size:15px;word-break:break-all}
+.wd-list{display:grid;gap:11px}
+.wd-item{width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:17px;padding:17px 18px;color:var(--text);display:flex;gap:14px;align-items:center}
+.wd-item:hover,.wd-item.on{border-color:rgba(255,197,49,.55)}
+.wd-item .wi{flex:1;min-width:0}.wd-item .wi b{font-family:Sora;display:block}
+.wd-item .wi small{color:var(--muted);font-weight:600}
+.wd-item .wa{font-family:Sora;font-weight:800;font-size:19px;text-align:right}
+.status{font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:99px;white-space:nowrap}
+.st-done{background:rgba(52,211,153,.14);color:#7ef0c3;border:1px solid rgba(52,211,153,.45)}
+.st-proc{background:rgba(255,197,49,.12);color:var(--gold);border:1px solid rgba(255,197,49,.45)}
+.st-pend{background:rgba(139,92,246,.16);color:#c4b0ff;border:1px solid rgba(139,92,246,.5)}
+.goal{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.goal b{font-family:Sora;font-size:19px}.goal p{color:var(--muted);font-weight:600;font-size:14px;margin-top:5px}
+.board{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}
+.lb-row{display:flex;align-items:center;gap:14px;padding:15px 4px;border-bottom:1px solid rgba(255,255,255,.06)}
+.lb-row:last-child{border-bottom:0}
+.rank{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-family:Sora;font-weight:800;flex:none;background:var(--card2);border:1px solid var(--line)}
+.rank.r1{background:linear-gradient(135deg,#ffc531,#ff8a00);color:#1a1206}.rank.r2{background:linear-gradient(135deg,#e5e7eb,#9ca3af);color:#111}.rank.r3{background:linear-gradient(135deg,#f59e0b,#92400e);color:#fff}
+.lb-row .who2{flex:1;min-width:0}.lb-row .who2 b{display:block}.lb-row .who2 small{color:var(--muted2);font-weight:700}
+.lb-earn{text-align:right}.lb-earn b{font-family:Sora;color:var(--green);font-size:18px;display:block}.lb-earn small{color:var(--muted2);font-weight:700}
+.live-feed{display:grid;gap:11px;max-height:430px;overflow:hidden}
+.feed-item{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);border-radius:15px;padding:14px 16px;font-size:14.5px;font-weight:600;color:#d7dbf2;animation:pop .35s ease}
+.feed-item .fdot{width:10px;height:10px;border-radius:50%;margin-top:7px;flex:none}
+.feed-item small{display:block;color:var(--muted2);font-weight:700;margin-top:2px}
+.feed-item b{color:#fff}.feed-item .money{color:var(--green);font-family:Sora}
+textarea.ta{width:100%;min-height:132px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:15px;color:#fff;padding:16px;font-family:inherit;font-size:15px;font-weight:600;resize:vertical;outline:0}
+textarea.ta:focus{border-color:var(--gold)}
+.mass-out{display:grid;gap:9px;margin-top:16px}
+.mass-row{display:flex;gap:10px;align-items:center;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.3);border-radius:13px;padding:12px 14px;flex-wrap:wrap}
+.mass-row b{font-family:Sora;color:var(--cyan);flex:1;min-width:170px;word-break:break-all}
+pre.code{background:#070a18;border:1px solid var(--line);border-radius:15px;padding:18px;overflow-x:auto;font-size:13px;line-height:1.65;color:#a5f3fc;white-space:pre-wrap;word-break:break-all}
+@media(max-width:920px){.proof-grid{grid-template-columns:1fr 1fr}.track-wrap,.board{grid-template-columns:1fr}.pay-stats{grid-template-columns:1fr 1fr}}
+@media(max-width:580px){.proof-grid{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr;gap:16px 8px}.track-meta{grid-template-columns:1fr}.pay-stats{grid-template-columns:1fr 1fr}.track-amt{text-align:left}}
+@media(max-width:920px){
+  .nav-links{display:none}
+  .steps,.feats{grid-template-columns:1fr 1fr}
+  .two,.inter-wrap{grid-template-columns:1fr}
+  .mini-stats{grid-template-columns:1fr 1fr}
+  .foot{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}
+}
+@media(max-width:580px){
+  section{padding-top:60px}
+  .hero{padding-top:48px}
+  .nav-cta .btn-ghost{display:none}
+  .demo-pill{display:none}
+  .logo{font-size:17px;gap:8px}
+  .logo-mark{width:36px;height:36px}
+  .nav-in{gap:12px}
+  .nav-cta .btn{padding:10px 15px;font-size:14px}
+  .badge{font-size:12.5px;text-align:center;line-height:1.45}
+  .alias-row .field{flex:1 1 100%}
+  .short-row{flex-direction:column}
+  .short-btn{padding:16px}
+  .short-inner{padding:18px}
+  .steps,.feats,.wd-grid,.calc-grid{grid-template-columns:1fr}
+  .rate-bar{display:none}
+  .panel{padding:22px 18px}
+  .tab-pane{padding:18px 14px}
+  .tabs{padding:14px 14px 0}
+  .dash-top{padding:16px}
+  .balance-chip{margin-left:0}
+  .foot{grid-template-columns:1fr}
+  .result .btn{flex:1}
+}
+</style>
+</head>
+<body>
+<div class="fx"><div class="orb" style="width:340px;height:340px;background:#8b5cf6;top:-90px;right:6%"></div>
+<div class="orb" style="width:260px;height:260px;background:#ff8a00;top:420px;left:-110px;animation-delay:-4s"></div></div>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="#top"><span class="logo-mark">HB</span>HB<span>LINK</span>99</a>
+    <span class="demo-pill">DEMO</span>
+    <div class="nav-links">
+      <a href="#rates">Rates</a><a href="#dashboard">Dashboard</a><a href="#tracker">Payment Tracker</a>
+      <a href="#payments">Payment Proofs</a><a href="#vip">VIP Program</a><a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-cta" style="margin-left:auto">
+      <button class="btn btn-ghost" onclick="openAuth('login')">Login</button>
+      <button class="btn btn-gold shine" onclick="openAuth('signup')">Join Free</button>
+    </div>
+  </div>
+</nav>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+<header class="hero wrap" id="top">
+  <span class="badge"><span class="dot"></span> $1 Sign-Up Bonus &nbsp;·&nbsp; $5 Minimum Payout &nbsp;·&nbsp; VIP Rates up to $8.05 / 1K Views</span>
+  <h1>Short Links.<br><span class="g">Serious Earnings.</span> <span class="c">Premium by Design.</span></h1>
+  <p class="sub">Paste any long URL, create a clean <b>hb99.link</b> short link, and share it anywhere — then earn on <b>every paid view</b>. YouTube, Telegram, Facebook, WhatsApp: wherever your traffic is, your revenue follows.</p>
+
+  <div class="short-card"><div class="short-inner">
+    <form id="shortForm">
+      <div class="short-row">
+        <div class="field">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+          <input id="longUrl" type="text" inputmode="url" placeholder="Paste your long URL here…  https://youtube.com/watch?v=…" autocomplete="off">
+        </div>
+        <button class="btn btn-gold shine short-btn" type="submit">Shorten Now</button>
+      </div>
+      <div class="alias-row">
+        <div class="field"><span class="alias-prefix">hb99.link/</span>
+          <input id="alias" type="text" placeholder="custom-alias (optional)" maxlength="24" autocomplete="off"></div>
+        <div class="field" style="flex:1 1 200px">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="3.2"/></svg>
+          <input id="linkTitle" type="text" placeholder="Link title (optional)" maxlength="40" autocomplete="off">
+        </div>
+      </div>
+      <div class="err" id="shortErr"></div>
+      <div class="result" id="result">
+        <small>✓ YOUR SHORT LINK IS READY</small>
+        <div class="result-line">
+          <span class="result-link" id="resultLink">hb99.link/abc123</span>
+          <button type="button" class="btn btn-gold" id="copyBtn">Copy Short URL</button>
+          <button type="button" class="btn btn-ghost" id="previewBtn">Preview Visitor Page</button>
+        </div>
+        <div class="result-meta" id="resultMeta"></div>
+      </div>
+      <div class="hint">
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Completely Free</span>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> No Card Required</span>
+        <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg> Ready in 10 Seconds</span>
+      </div>
+    </form>
+  </div></div>
+
+  <div class="stats">
+    <div class="stat"><b data-count="2400000" data-fmt="m">2.4M+</b><span>Links Shortened</span></div>
+    <div class="stat"><b data-count="185000" data-fmt="k">185K+</b><span>Happy Publishers</span></div>
+    <div class="stat"><b data-count="920000" data-fmt="money">$920K+</b><span>Paid Out ($)</span></div>
+    <div class="stat"><b data-count="140" data-fmt="plus">140+</b><span>Countries Supported</span></div>
+  </div>
+
+  <div class="pay-strip">
+    <em>PAYOUT METHODS</em>
+    <span class="pay-chip"><i style="background:#f0b90b"></i>Binance Pay</span>
+    <span class="pay-chip"><i style="background:#26a17b"></i>USDT · TRC20</span>
+    <span class="pay-chip"><i style="background:#22d3ee"></i>PayPal</span>
+    <span class="pay-chip"><i style="background:#ec4899"></i>Airtm</span>
+  </div>
+</header>
+
+<section class="wrap">
+  <div class="sec-head">
+    <span class="kicker">HOW IT WORKS</span>
+    <h2>Start Earning in <span class="g">Three Simple Steps</span></h2>
+    <p>No technical setup, no complicated process. Create a link, share it, and withdraw your earnings.</p>
+  </div>
+  <div class="steps">
+    <div class="step" data-n="1">
+      <div class="ic" style="background:linear-gradient(135deg,#ffc531,#ff8a00)"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div>
+      <h3>Shorten Your Link</h3>
+      <p>Paste any long URL — a YouTube video, blog post, or file download — and get a clean, professional short link.</p>
+    </div>
+    <div class="step" data-n="2">
+      <div class="ic" style="background:linear-gradient(135deg,#22d3ee,#8b5cf6);color:#fff"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></div>
+      <h3>Share It Everywhere</h3>
+      <p>Add it to video descriptions, Telegram channels, Facebook groups, and WhatsApp — wherever your audience already is.</p>
+    </div>
+    <div class="step" data-n="3">
+      <div class="ic" style="background:linear-gradient(135deg,#34d399,#22d3ee)"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="2" y="6" width="20" height="13" rx="3"/><path d="M2 10h20M6 15h4"/></svg></div>
+      <h3>Withdraw Your Earnings</h3>
+      <p>Visitors see a brief ad page before reaching your content. Once your balance reaches $5, withdraw via Binance Pay.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="rates">
+  <div class="sec-head">
+    <span class="kicker">PAYOUT RATES</span>
+    <h2>Transparent Rates for <span class="g">Every Country</span></h2>
+    <p>Your rate depends on where your visitor is located. US traffic earns the most. All rates are shown per 1,000 paid views.</p>
+  </div>
+  <div class="two">
+    <div class="panel">
+      <h3>Country Rates</h3>
+      <p class="p-sub">Per 1,000 paid views · updated daily</p>
+      <div id="rateList"></div>
+    </div>
+    <div class="panel" id="calculator">
+      <h3>Earnings Calculator</h3>
+      <p class="p-sub">Estimate your monthly earnings in seconds</p>
+      <div class="calc-grid">
+        <div>
+          <label class="lab" for="calcCountry">VISITOR COUNTRY</label>
+          <select class="sel" id="calcCountry"></select>
+        </div>
+        <div>
+          <label class="lab">DAILY PAID VIEWS</label>
+          <div class="range-val"><span id="viewsVal">500</span> <small>views / day</small></div>
+        </div>
+      </div>
+      <input type="range" id="viewsRange" min="50" max="10000" step="50" value="500" aria-label="Daily paid views">
+      <div class="calc-out">
+        <small>YOUR ESTIMATED EARNINGS</small>
+        <div class="big" id="calcMonth">$105</div>
+        <div class="per" id="calcDetail">per month · $3.50 per day</div>
+      </div>
+      <p style="color:var(--muted2);font-size:13px;font-weight:600">Note: Only completed views count — the visitor must pass the ad page to reach your link. Each visitor counts once per 24 hours.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="dashboard">
+  <div class="sec-head">
+    <span class="kicker">LIVE PREVIEW</span>
+    <h2>A Dashboard Built for <span class="g">Serious Publishers</span></h2>
+    <p>Balance, clicks, links, and withdrawals — everything in one premium workspace. Explore the tabs below.</p>
+  </div>
+  <div class="dash"><div class="dash-in">
+    <div class="dash-top">
+      <div class="who"><span class="avatar">HB</span>
+        <span>Habik<small>publisher@hb99.link · VIP Publisher</small></span></div>
+      <div class="balance-chip"><small>AVAILABLE BALANCE</small><b>$47.82</b></div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-tab="overview">Overview</button>
+      <button class="tab" data-tab="links">My Links</button>
+      <button class="tab" data-tab="withdraw">Withdraw</button>
+    </div>
+
+    <div class="tab-pane on" id="pane-overview">
+      <div class="mini-stats">
+        <div class="mini"><small>Earnings Today</small><b style="color:var(--gold)">$6.40</b><span class="up">▲ 18% vs. yesterday</span></div>
+        <div class="mini"><small>Paid Views Today</small><b>914</b><span class="up">▲ 122 new</span></div>
+        <div class="mini"><small>Total Links</small><b id="totalLinks">128</b><span class="up">▲ 6 this week</span></div>
+        <div class="mini"><small>Referral Earnings</small><b style="color:var(--pink)">$9.15</b><span class="up">▲ 23 referrals joined</span></div>
+      </div>
+      <div class="chart-box">
+        <h4>Earnings — Last 14 Days</h4><p>Daily earnings in USD</p>
+        <svg viewBox="0 0 720 210" style="display:block;width:100%;height:auto" role="img" aria-label="Chart of earnings over the last 14 days">
+          <defs>
+            <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffc531" stop-opacity=".45"/><stop offset="1" stop-color="#ffc531" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="lg" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#ffc531"/><stop offset="1" stop-color="#ec4899"/>
+            </linearGradient>
+          </defs>
+          <g stroke="rgba(255,255,255,.07)"><path d="M0 50H720M0 105H720M0 160H720"/></g>
+          <path d="M10 168 L64 150 L118 158 L172 128 L226 138 L280 108 L334 120 L388 92 L442 104 L496 74 L550 86 L604 56 L658 66 L710 34 L710 205 L10 205 Z" fill="url(#ag)"/>
+          <path d="M10 168 L64 150 L118 158 L172 128 L226 138 L280 108 L334 120 L388 92 L442 104 L496 74 L550 86 L604 56 L658 66 L710 34" fill="none" stroke="url(#lg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="710" cy="34" r="7" fill="#ec4899" stroke="#fff" stroke-width="3"/>
+          <text x="640" y="22" fill="#fff" font-family="Sora" font-weight="800" font-size="17">$6.40</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="tab-pane" id="pane-links">
+      <div id="myLinks"></div>
+    </div>
+
+    <div class="tab-pane" id="pane-withdraw">
+      <div class="wd-grid" id="wdMethods">
+        <button class="wd on" data-min="5" data-name="Binance Pay"><b>Binance Pay</b><span>Min $5 · 1 business day</span></button>
+        <button class="wd" data-min="10" data-name="USDT (TRC20)"><b>USDT · TRC20</b><span>Min. $10 · direct to wallet</span></button>
+        <button class="wd" data-min="5" data-name="Airtm"><b>Airtm</b><span>Min $5 · 1 business day</span></button>
+      </div>
+      <div class="wd-form">
+        <div class="field"><span class="alias-prefix">$</span>
+          <input id="wdAmount" type="number" min="1" step="0.01" value="47.82" aria-label="Withdraw amount"></div>
+        <button class="btn btn-gold shine" id="wdBtn">Request Withdrawal</button>
+      </div>
+      <p class="wd-note" id="wdNote">Available balance: <b>$47.82</b> — withdraw from $5 via Binance Pay.</p>
+    </div>
+  </div></div>
+</section>
+
+<section class="wrap" id="tracker">
+  <div class="sec-head">
+    <span class="kicker">PAYMENT TRACKER</span>
+    <h2>Track Every Payout, <span class="g">Step by Step</span></h2>
+    <p>Every withdrawal gets a tracking ID. Enter it here and follow your payment from request to wallet — just like parcel tracking.</p>
+  </div>
+  <div class="track-wrap">
+    <div class="panel">
+      <h3>Track Your Payment</h3>
+      <p class="p-sub">Select any withdrawal below, or enter a tracking ID and press Track</p>
+      <form class="track-search" id="trackForm">
+        <div class="field"><span class="alias-prefix">#</span>
+          <input id="trackInput" type="text" value="HB-WD-9041" placeholder="HB-WD-9041" autocomplete="off" aria-label="Tracking ID"></div>
+        <button class="btn btn-gold shine" type="submit">Track Payment</button>
+      </form>
+      <div class="err" id="trackErr"></div>
+      <div class="track-card" id="trackCard"></div>
+    </div>
+    <div>
+      <div class="panel">
+        <h3>My Withdrawals</h3>
+        <p class="p-sub">Every payment status at a glance</p>
+        <div class="wd-list" id="wdList"></div>
+      </div>
+      <div class="goal">
+        <b>Next Payout Milestone: $50</b>
+        <p>Current balance: <b style="color:var(--green)">$47.82</b> — only $2.18 away from the $50 milestone. The minimum payout is just $5, so you can withdraw at any time.</p>
+        <div class="progress"><i style="width:96%"></i></div>
+        <p style="margin-top:8px"><b style="color:var(--gold)">96% complete</b> · $6.40 earned so far today</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="payments">
+  <div class="sec-head">
+    <span class="kicker">PAYMENT PROOFS</span>
+    <h2>Every Payout, <span class="g">Fully Transparent</span></h2>
+    <p>Who was paid, how much, when, and by which method — every payment listed with its transaction ID. Filter by payout method below.</p>
+  </div>
+  <div class="pay-stats">
+    <div class="pay-stat"><b style="color:var(--green)" id="paidToday">$4,218</b><span>Paid Out Today</span></div>
+    <div class="pay-stat"><b style="color:var(--gold)">312</b><span>Payments Today</span></div>
+    <div class="pay-stat"><b style="color:var(--cyan)">3.2 hrs</b><span>Average Payout Time</span></div>
+    <div class="pay-stat"><b style="color:var(--pink)">$920K+</b><span>Total Paid Out</span></div>
+  </div>
+  <div class="chips" id="proofChips">
+    <button class="chip on" data-filter="All">All Payments</button>
+    <button class="chip" data-filter="Binance Pay">Binance Pay</button>
+    <button class="chip" data-filter="USDT · TRC20">USDT · TRC20</button>
+    <button class="chip" data-filter="Airtm">Airtm</button>
+    <button class="chip" data-filter="PayPal">PayPal</button>
+  </div>
+  <div class="proof-grid" id="proofGrid"></div>
+  <p class="demo-note"><b>Demo preview:</b> the records above are sample entries showing how the live payment wall will look. No real payouts have been made yet — once the platform launches, every genuine payout will appear here with a verifiable transaction ID.</p>
+</section>
+
+<section class="wrap" id="leaderboard">
+  <div class="sec-head">
+    <span class="kicker">TOP EARNERS + LIVE ACTIVITY</span>
+    <h2>This Month's <span class="g">Top Publishers</span></h2>
+    <p>The highest-earning publishers this month, alongside live platform activity.</p>
+  </div>
+  <div class="board">
+    <div class="panel">
+      <h3>Leaderboard — December 2026</h3>
+      <p class="p-sub">Top 5 publishers this month</p>
+      <div id="lbList"></div>
+    </div>
+    <div class="panel">
+      <h3><span class="dot" style="display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);margin-right:8px"></span>Live Activity</h3>
+      <p class="p-sub">Demo feed — real-time on the live platform</p>
+      <div class="live-feed" id="liveFeed"></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="visitor">
+  <div class="inter-wrap">
+    <div class="inter-copy">
+      <span class="kicker">VISITOR EXPERIENCE</span>
+      <h2>The Visitor Experience, <span class="g">Done Right</span></h2>
+      <p>When someone clicks your short link, they first see this brief ad page. After 5 seconds the “Get Link” button unlocks — the visitor reaches your content, and the earnings land in your balance.</p>
+      <ul class="check-list">
+        <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Just a 5-second wait — respectful of your visitors</li>
+        <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Fast, clean, and fully mobile-optimized</li>
+        <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Bots and fake clicks blocked automatically</li>
+        <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Every paid view counted live in your dashboard</li>
+      </ul>
+      <button class="btn btn-ghost" style="margin-top:26px" id="restartCount">Replay Countdown</button>
+    </div>
+    <div class="browser">
+      <div class="browser-bar">
+        <span class="bdot" style="background:#f87171"></span><span class="bdot" style="background:#fbbf24"></span><span class="bdot" style="background:#34d399"></span>
+        <span class="url-pill"><b id="browserUrl">hb99.link/yt-video</b></span>
+      </div>
+      <div class="inter-body">
+        <div class="ad-box">
+          <small>ADVERTISEMENT</small>
+          <h4>Your Ad Placement</h4>
+          <p>Advertisers pay for this placement — your share is credited to your balance.</p>
+        </div>
+        <div class="count-ring">
+          <svg width="86" height="86" viewBox="0 0 86 86">
+            <circle cx="43" cy="43" r="38" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="7"/>
+            <circle id="ring" cx="43" cy="43" r="38" fill="none" stroke="url(#lg)" stroke-width="7"
+              stroke-linecap="round" stroke-dasharray="238.7" stroke-dashoffset="238.7"/>
+          </svg>
+          <span class="count-num" id="countNum">5</span>
+        </div>
+        <p class="dest">Your link is being prepared…<br><b id="destUrl" style="color:#d7dbf2">youtube.com/watch?v=demo</b></p>
+        <button class="btn btn-gold shine get-link" id="getLinkBtn" disabled>Please Wait…</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="features">
+  <div class="sec-head">
+    <span class="kicker">FULL POWER FEATURES</span>
+    <h2>Everything You Need, <span class="g">Nothing You Don't</span></h2>
+    <p>Every tool the major shorteners offer — plus a few they don't.</p>
+  </div>
+  <div class="feats">
+    <div class="feat"><div class="ic" style="background:rgba(255,197,49,.14);color:var(--gold)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></div>
+      <h3>Live Stats</h3><p>See every click by country and device in real time, and know exactly which links earn the most.</p></div>
+    <div class="feat"><div class="ic" style="background:rgba(34,211,238,.13);color:var(--cyan)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+      <h3>Anti-Bot Protection</h3><p>Fake clicks, VPN traffic, and bots are filtered automatically, keeping your account and earnings protected.</p></div>
+    <div class="feat"><div class="ic" style="background:rgba(236,72,153,.13);color:var(--pink)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div>
+      <h3>20% Referral</h3><p>Invite other publishers and earn 20% of their revenue for life — passive income on top of your links.</p></div>
+    <div class="feat"><div class="ic" style="background:rgba(52,211,153,.13);color:var(--green)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><rect x="2" y="6" width="20" height="13" rx="3"/><path d="M2 10h20M6 15h4"/></svg></div>
+      <h3>Fast Payout</h3><p>Withdraw from just $5. Binance Pay and USDT payments go straight to your wallet.</p></div>
+    <div class="feat"><div class="ic" style="background:rgba(139,92,246,.15);color:#b79cff"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z" stroke-linejoin="round"/></svg></div>
+      <h3>Full Page Script</h3><p>Add one script to your website and every outbound link becomes an earning link automatically.</p></div>
+    <div class="feat"><div class="ic" style="background:rgba(255,138,0,.14);color:var(--gold2)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div>
+      <h3>140+ Countries</h3><p>Visitors from around the world count toward your earnings, with premium rates for US, UK, and Canadian traffic.</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="tools">
+  <div class="sec-head">
+    <span class="kicker">POWER TOOLS</span>
+    <h2>Professional Tools for <span class="g">Power Publishers</span></h2>
+    <p>Shorten links in bulk, or turn your entire website's outbound links into revenue.</p>
+  </div>
+  <div class="two">
+    <div class="panel">
+      <h3>Mass Shortener</h3>
+      <p class="p-sub">One URL per line — shorten them all at once</p>
+      <textarea class="ta" id="massInput" placeholder="https://youtube.com/watch?v=first-video&#10;https://youtube.com/watch?v=second-video&#10;https://healthtipsbyhb99.blogspot.com/post"></textarea>
+      <button class="btn btn-gold shine" id="massBtn" style="margin-top:14px;width:100%">Shorten All Links</button>
+      <div class="mass-out" id="massOut"></div>
+    </div>
+    <div class="panel">
+      <h3>Full Page Script</h3>
+      <p class="p-sub">Add this single script to your website — every outbound link becomes an earning link</p>
+      <pre class="code" id="scriptCode">&lt;script src="https://hb99.link/fullpage.js"
+  data-user="habik99" data-delay="5"&gt;&lt;/script&gt;</pre>
+      <button class="btn btn-ghost" id="scriptCopy" style="margin-top:14px;width:100%">Copy Script</button>
+      <p class="wd-note">Note: do <b>not</b> install this script on a site under AdSense review — shorten individual links there instead.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="wrap" id="vip">
+  <div class="sec-head">
+    <span class="kicker">VIP PUBLISHER PROGRAM</span>
+    <h2>Grow With Us. <span class="g">Earn Like a VIP.</span></h2>
+    <p>Every publisher starts free. As your lifetime earnings grow, your rates, payout speed, and support level grow with you — automatically.</p>
+  </div>
+  <div class="vip-grid">
+    <div class="tier">
+      <h3>Starter</h3>
+      <div class="boost">Standard</div>
+      <p class="unlock">Free forever · from your first link</p>
+      <ul><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Full country rates — US $7.00 / 1K views</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>$1 sign-up bonus</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>$5 minimum payout</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Live stats and payment tracking</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>20% lifetime referral commission</li></ul>
+      <button class="btn btn-ghost" onclick="openAuth('signup')">Start Free</button>
+    </div>
+    <div class="tier vip">
+      <span class="vip-tag">★ VIP ELITE</span>
+      <h3 style="color:var(--gold)">VIP Elite</h3>
+      <div class="boost">+15% Rates</div>
+      <p class="unlock">Unlocks at $500 lifetime earnings · US rate rises to $8.05 / 1K</p>
+      <ul><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><b>15% rate boost</b>&nbsp;on every country</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Priority payouts — processed first, within 1 hour</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Dedicated account manager</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Custom domain for your short links</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>API access and advanced analytics</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Early access to new earning tools</li></ul>
+      <button class="btn btn-gold shine" onclick="openAuth('signup')">Become a VIP Publisher</button>
+    </div>
+    <div class="tier">
+      <h3>Pro</h3>
+      <div class="boost">+7% Rates</div>
+      <p class="unlock">Unlocks at $100 lifetime earnings · US rate rises to $7.49 / 1K</p>
+      <ul><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><b>7% rate boost</b>&nbsp;on every country</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Priority withdrawal review</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Unlimited custom aliases</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Advanced country and device analytics</li><li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>Priority support</li></ul>
+      <button class="btn btn-ghost" onclick="openAuth('signup')">Join as Publisher</button>
+    </div>
+  </div>
+  <div class="trust">
+    <div><b>256-Bit SSL</b><span>Every link and payment encrypted</span></div>
+    <div><b>Anti-Fraud Screening</b><span>Bots, VPNs, and fake clicks filtered</span></div>
+    <div><b>Transparent Payouts</b><span>Tracking ID and TX ID on every payment</span></div>
+    <div><b>24/7 Publisher Support</b><span>Real answers, whenever you need them</span></div>
+  </div>
+  <p class="demo-note">Tier thresholds and boosts shown are part of this design preview; final program terms will be confirmed at launch.</p>
+</section>
+
+<section class="wrap">
+  <div class="ref">
+    <span class="kicker">REFERRAL PROGRAM</span>
+    <h2 style="margin-top:18px">Refer Publishers.<br><span class="g">Earn 20% for Life.</span></h2>
+    <p>Share your referral link. Everyone who joins through it earns you 20% of their revenue, credited to your balance for as long as they publish.</p>
+    <div class="ref-link">
+      <div class="field"><input id="refInput" type="text" readonly value="hb99.link/ref/habik99" aria-label="Referral link"></div>
+      <button class="btn btn-gold shine" id="refCopy">Copy Referral URL</button>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="faq">
+  <div class="sec-head">
+    <span class="kicker">FREQUENTLY ASKED QUESTIONS</span>
+    <h2>Questions, <span class="g">Answered</span></h2>
+  </div>
+  <div class="faq" id="faqList"></div>
+</section>
+
+<section class="wrap">
+  <div class="cta">
+    <h2>Ready to Earn?<br><span class="g">Create Your First Link Today.</span></h2>
+    <p>Free account, $1 sign-up bonus, and your first payout from just $5. No card, no ID — just an email address.</p>
+    <button class="btn btn-gold shine" style="padding:18px 42px;font-size:17.5px;border-radius:17px" onclick="openAuth('signup')">Create Free Account</button>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#top"><span class="logo-mark">HB</span>HB<span>LINK</span>99</a>
+        <p>Short links, serious earnings. A premium link shortener for publishers — fast payouts, transparent rates, and full fraud protection.</p>
+      </div>
+      <div><h5>Product</h5><ul>
+        <li><a href="#rates">Payout Rates</a></li><li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#tracker">Payment Tracker</a></li><li><a href="#payments">Payment Proofs</a></li><li><a href="#vip">VIP Program</a></li></ul></div>
+      <div><h5>Company</h5><ul>
+        <li><a href="#faq">FAQ</a></li><li><a href="#visitor">Visitor Page</a></li>
+        <li><a href="#top">Referral</a></li><li><a href="#top">Contact</a></li></ul></div>
+      <div><h5>Legal</h5><ul>
+        <li><a href="#faq">Terms of Service</a></li><li><a href="#faq">Privacy Policy</a></li>
+        <li><a href="#faq">DMCA</a></li><li><a href="#faq">Payout Policy</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 HB Link 99 — Demo design preview</span>
+      <span>Adult, torrent, and phishing links are prohibited.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-bg" id="authModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <button class="m-close" onclick="closeAuth()" aria-label="Close">✕</button>
+    <h3 id="authTitle">Create Your Free Account</h3>
+    <p class="m-sub" id="authSub">Get started in 10 seconds — no card required</p>
+    <form id="authForm">
+      <div class="field" id="nameField"><input type="text" id="authName" placeholder="Your name" autocomplete="name"></div>
+      <div class="field"><input type="email" id="authEmail" placeholder="Email address" autocomplete="email" required></div>
+      <div class="field"><input type="password" id="authPass" placeholder="Password" autocomplete="new-password" required></div>
+      <button class="btn btn-gold shine" type="submit" id="authBtn">Create Account + Claim $1 Bonus</button>
+    </form>
+    <div class="bonus-note" id="authDone" style="display:none"></div>
+    <p class="m-switch"><span id="authSwitchText">Already have an account?</span>
+      <button type="button" id="authSwitch">Log in</button></p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var RATES=[
+ {code:'US',name:'United States',rate:7.00},
+ {code:'UK',name:'United Kingdom',rate:5.00},
+ {code:'CA',name:'Canada',rate:4.80},
+ {code:'AU',name:'Australia',rate:4.50},
+ {code:'DE',name:'Germany',rate:4.20},
+ {code:'IN',name:'India',rate:3.00},
+ {code:'PK',name:'Pakistan',rate:1.50},
+ {code:'WW',name:'All Other Countries',rate:2.00}
+];
+var myLinks=[
+ {slug:'yt-video',title:'Latest YouTube video',dest:'youtube.com/watch?v=hb99demo',views:3421,earn:18.42},
+ {slug:'health-tips',title:'Health tips blog post',dest:'healthtipsbyhb99.blogspot.com',views:2108,earn:11.07},
+ {slug:'free-file',title:'Free download file',dest:'drive.google.com/file/demo',views:1466,earn:6.93},
+ {slug:'telegram',title:'Telegram channel post',dest:'t.me/hbhealthtips99',views:894,earn:3.58}
+];
+function $(id){return document.getElementById(id)}
+function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');
+  clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('show')},3200)}
+function copyText(txt,msg){
+  function done(){toast(msg||'Copied to clipboard ✓')}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done).catch(function(){fallback()});
+  }else fallback();
+  function fallback(){var ta=document.createElement('textarea');ta.value=txt;
+    ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);
+    ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta);done()}
+}
+
+/* ticker */
+(function(){
+  var items=RATES.map(function(r){return '<span>'+r.name+' <b>$'+r.rate.toFixed(2)+'</b> / 1,000 views</span>'}).join('')
+    +'<span>Min Payout <i>$5</i></span><span>Referral <i>20%</i></span><span>Signup Bonus <i>$1</i></span>';
+  $('ticker').innerHTML=items+items;
+})();
+
+/* counters */
+(function(){
+  var els=document.querySelectorAll('[data-count]'),done=false;
+  function fmt(v,f){
+    if(f==='m')return (v/1000000).toFixed(1)+'M+';
+    if(f==='k')return Math.round(v/1000)+'K+';
+    if(f==='money')return '$'+Math.round(v/1000)+'K+';
+    return Math.round(v)+'+';
+  }
+  function run(){if(done)return;done=true;
+    els.forEach(function(el){
+      var target=+el.dataset.count,f=el.dataset.fmt,start=null;
+      function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/1600,1);
+        el.textContent=fmt(target*(1-Math.pow(1-p,3)),f);
+        if(p<1)requestAnimationFrame(step)}
+      requestAnimationFrame(step);
+    });
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){run();io.disconnect()}},{threshold:.3});
+    io.observe(els[0]);
+  }else run();
+})();
+
+/* rates list + calculator */
+(function(){
+  var max=RATES[0].rate;
+  $('rateList').innerHTML=RATES.map(function(r){
+    return '<div class="rate-row"><span class="flag">'+r.code+'</span>'
+      +'<span class="cn">'+r.name+'<small>$'+(r.rate/1000).toFixed(4)+' per paid view</small></span>'
+      +'<span class="rate-bar"><i style="width:'+Math.round(r.rate/max*100)+'%"></i></span>'
+      +'<span class="rate-val">$'+r.rate.toFixed(2)+'<small> /1K</small></span></div>';
+  }).join('');
+  $('calcCountry').innerHTML=RATES.map(function(r,i){
+    return '<option value="'+i+'">'+r.name+' — $'+r.rate.toFixed(2)+'/1K</option>'}).join('');
+  function calc(){
+    var r=RATES[+$('calcCountry').value],views=+$('viewsRange').value;
+    var day=views/1000*r.rate,month=day*30;
+    $('viewsVal').textContent=views.toLocaleString('en-US');
+    $('calcMonth').textContent='$'+month.toLocaleString('en-US',{maximumFractionDigits:month<100?2:0});
+    $('calcDetail').textContent='per month · $'+day.toFixed(2)+' per day · '+r.name+' traffic';
+  }
+  $('calcCountry').addEventListener('change',calc);
+  $('viewsRange').addEventListener('input',calc);
+  calc();
+})();
+
+/* my links render */
+function renderLinks(){
+  $('myLinks').innerHTML=myLinks.map(function(l){
+    return '<div class="link-row"><div class="u"><b>hb99.link/'+l.slug+'</b>'
+      +'<small>'+l.title+' → '+l.dest+'</small></div>'
+      +'<div class="n"><b>'+l.views.toLocaleString('en-US')+'</b><small>paid views</small></div>'
+      +'<div class="n"><b style="color:var(--green)">$'+l.earn.toFixed(2)+'</b><small>earnings</small></div>'
+      +'<button class="copy-mini" data-copy="https://hb99.link/'+l.slug+'">Copy</button></div>';
+  }).join('');
+  $('totalLinks').textContent=124+myLinks.length;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'),function(b){
+    b.addEventListener('click',function(){copyText(b.dataset.copy,'Link copied ✓')});
+  });
+}
+renderLinks();
+
+/* shorten */
+var lastShort='';
+$('shortForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var url=$('longUrl').value.trim(),alias=$('alias').value.trim().toLowerCase().replace(/[^a-z0-9-]/g,''),
+      title=$('linkTitle').value.trim(),err=$('shortErr');
+  err.style.display='none';
+  if(!url){err.textContent='Please paste your long URL first.';err.style.display='block';return}
+  if(!/^https?:\/\//i.test(url))url='https://'+url;
+  var ok=false;try{var u=new URL(url);ok=u.hostname.indexOf('.')>0}catch(ex){ok=false}
+  if(!ok){err.textContent='That URL doesn\'t look valid — paste the full link, e.g. youtube.com/watch?v=…';err.style.display='block';return}
+  if(alias&&myLinks.some(function(l){return l.slug===alias})){
+    err.textContent='"hb99.link/'+alias+'" is already taken — please choose another alias.';err.style.display='block';return}
+  var slug=alias||Math.random().toString(36).slice(2,8);
+  lastShort='https://hb99.link/'+slug;
+  $('resultLink').textContent='hb99.link/'+slug;
+  $('resultMeta').textContent=(title?title+' → ':'')+url+'  ·  Added to “My Links” in your dashboard.';
+  $('result').classList.add('show');
+  myLinks.unshift({slug:slug,title:title||'New link',dest:url.replace(/^https?:\/\//,''),views:0,earn:0});
+  renderLinks();
+  $('browserUrl').textContent='hb99.link/'+slug;
+  $('destUrl').textContent=url.replace(/^https?:\/\//,'');
+  toast('Your short link is ready ✓');
+});
+$('copyBtn').addEventListener('click',function(){if(lastShort)copyText(lastShort,'Short link copied ✓')});
+$('previewBtn').addEventListener('click',function(){
+  document.getElementById('visitor').scrollIntoView({behavior:'smooth'});
+  setTimeout(startCountdown,650);
+});
+
+/* tabs */
+Array.prototype.forEach.call(document.querySelectorAll('.tab'),function(t){
+  t.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
+    document.querySelectorAll('.tab-pane').forEach(function(x){x.classList.remove('on')});
+    t.classList.add('on');$('pane-'+t.dataset.tab).classList.add('on');
+  });
+});
+
+/* withdraw */
+var wdMethod={name:'Binance Pay',min:5};
+Array.prototype.forEach.call(document.querySelectorAll('#wdMethods .wd'),function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('#wdMethods .wd').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on');wdMethod={name:b.dataset.name,min:+b.dataset.min};
+    $('wdNote').innerHTML='Available balance: <b>$47.82</b> — withdraw from $'+wdMethod.min+' via '+wdMethod.name+'.';
+  });
+});
+$('wdBtn').addEventListener('click',function(){
+  var amt=parseFloat($('wdAmount').value);
+  if(isNaN(amt)||amt<wdMethod.min){toast('The minimum payout for '+wdMethod.name+' is $'+wdMethod.min+'.');return}
+  if(amt>47.82){toast('Your available balance is $47.82 — you cannot withdraw more than that.');return}
+  toast('Demo: withdrawal request of $'+amt.toFixed(2)+' via '+wdMethod.name+' submitted ✓');
+});
+
+/* countdown */
+var cdTimer=null;
+function startCountdown(){
+  clearInterval(cdTimer);
+  var left=5,btn=$('getLinkBtn'),ring=$('ring'),num=$('countNum'),C=238.7;
+  btn.disabled=true;btn.textContent='Please Wait…';num.textContent=left;
+  ring.style.strokeDashoffset=C;
+  cdTimer=setInterval(function(){
+    left-=0.1;
+    if(left<=0){clearInterval(cdTimer);num.textContent='✓';ring.style.strokeDashoffset=0;
+      btn.disabled=false;btn.textContent='Get Link → Continue';return}
+    num.textContent=Math.ceil(left);
+    ring.style.strokeDashoffset=C*(left/5);
+  },100);
+}
+$('restartCount').addEventListener('click',startCountdown);
+$('getLinkBtn').addEventListener('click',function(){
+  toast('Demo: the visitor continued to your link, and your earnings were credited ✓');
+});
+if('IntersectionObserver' in window){
+  var io2=new IntersectionObserver(function(e){if(e[0].isIntersecting){startCountdown();io2.disconnect()}},{threshold:.35});
+  io2.observe(document.querySelector('.browser'));
+}
+
+
+/* referral */
+$('refCopy').addEventListener('click',function(){copyText('https://hb99.link/ref/habik99','Referral link copied ✓')});
+
+/* faq */
+var FAQS=[
+ ['How do I actually earn money?','When a visitor clicks your short link, they first see a brief ad page. Advertisers pay for that ad view, and your share is credited to your balance. After 5 seconds, the visitor continues to your original link.'],
+ ['How much do I earn per visitor?','It depends on the visitor\'s country. US traffic pays $7.00 per 1,000 paid views ($0.007 per view), UK traffic $5.00, and Pakistan traffic $1.50. VIP publishers earn up to 15% more on every rate. Use the calculator above to estimate your earnings.'],
+ ['When and how do I get paid?','You can withdraw as soon as your balance reaches $5. Binance Pay and Airtm start at $5, USDT (TRC20) at $10. Payments are processed within one business day, and every withdrawal can be followed in the Payment Tracker.'],
+ ['What is the VIP Publisher Program?','Publishers who reach $500 in lifetime earnings unlock VIP Elite: a 15% rate boost on all countries, priority payouts, a dedicated account manager, custom domains, and API access. Pro status (+7%) unlocks at $100 lifetime earnings.'],
+ ['Can I click my own links to earn?','No. Clicking your own links, asking others to click, and bot or VPN traffic are strictly prohibited and will result in account suspension. Only genuine visitor views are paid.'],
+ ['Which links are prohibited?','Adult, torrent, phishing, malware, and any illegal content are prohibited. Accounts sharing such links are suspended immediately.'],
+ ['How does the referral program work?','Anyone who joins through your referral link earns you 20% of their revenue for life, credited automatically to your balance.']
+];
+$('faqList').innerHTML=FAQS.map(function(f,i){
+  return '<div class="faq-item'+(i===0?' open':'')+'"><button class="faq-q" aria-expanded="'+(i===0)+'">'+f[0]
+    +'<span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span></button>'
+    +'<div class="faq-a">'+f[1]+'</div></div>';
+}).join('');
+Array.prototype.forEach.call(document.querySelectorAll('.faq-q'),function(q){
+  q.addEventListener('click',function(){
+    var item=q.parentElement,was=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(function(x){x.classList.remove('open');
+      x.querySelector('.faq-q').setAttribute('aria-expanded','false')});
+    if(!was){item.classList.add('open');q.setAttribute('aria-expanded','true')}
+  });
+});
+
+/* ---------- payment tracker ---------- */
+var WITHDRAWALS=[
+ {id:'HB-WD-9044',amount:12.00,method:'Airtm',step:1,status:'Pending',cls:'st-pend',date:'10 Dec 2026 · 11:42 PM',eta:'Expected by tomorrow',tx:'—',dest:'airtm: habik99'},
+ {id:'HB-WD-9041',amount:47.82,method:'Binance Pay',step:2,status:'Processing',cls:'st-proc',date:'10 Dec 2026 · 9:15 PM',eta:'Expected later today',tx:'BNP-88412047',dest:'Binance UID: ••••6204'},
+ {id:'HB-WD-9036',amount:32.50,method:'USDT · TRC20',step:4,status:'Paid',cls:'st-done',date:'8 Dec 2026 · 6:03 PM',eta:'Delivered to wallet',tx:'TXa91f…c204',dest:'TRC20: TQx7…9fKa'},
+ {id:'HB-WD-9028',amount:18.20,method:'Binance Pay',step:4,status:'Paid',cls:'st-done',date:'5 Dec 2026 · 2:27 PM',eta:'Delivered to wallet',tx:'BNP-88190412',dest:'Binance UID: ••••6204'},
+ {id:'HB-WD-9019',amount:64.75,method:'Binance Pay',step:4,status:'Paid',cls:'st-done',date:'1 Dec 2026 · 10:51 AM',eta:'Delivered to wallet',tx:'BNP-87993308',dest:'Binance UID: ••••6204'}
+];
+var TSTEPS=['Request Received','Under Review','Approved','Payment Sent'];
+function renderTracker(w){
+  var pct=[12,48,76,100][w.step-1];
+  var steps=TSTEPS.map(function(s,i){
+    var n=i+1,cls=n<w.step||w.step===4?'done':(n===w.step?'now':'');
+    var mark=(n<w.step||w.step===4)?'✓':n;
+    return '<div class="tstep '+cls+'"><span class="tdot">'+mark+'</span>'+s+'</div>';
+  }).join('');
+  $('trackCard').innerHTML=
+    '<div class="track-head"><div><small>TRACKING ID</small><h4>'+w.id+'</h4>'
+    +'<span class="status '+w.cls+'">'+w.status+'</span></div>'
+    +'<div class="track-amt">$'+w.amount.toFixed(2)+'<small>'+w.method+'</small></div></div>'
+    +'<div class="progress"><i style="width:'+pct+'%"></i></div>'
+    +'<p style="color:var(--muted);font-weight:700;font-size:14px">'+pct+'% complete · '+w.eta+'</p>'
+    +'<div class="timeline">'+steps+'</div>'
+    +'<div class="track-meta">'
+    +'<div><small>REQUEST DATE</small><b>'+w.date+'</b></div>'
+    +'<div><small>DESTINATION</small><b>'+w.dest+'</b></div>'
+    +'<div><small>TRANSACTION ID</small><b>'+w.tx+'</b></div>'
+    +'<div><small>STATUS</small><b>'+w.status+(w.step<4?' — step '+w.step+' of 4':' — completed ✓')+'</b></div>'
+    +'</div>';
+  Array.prototype.forEach.call(document.querySelectorAll('.wd-item'),function(el){
+    el.classList.toggle('on',el.dataset.id===w.id);
+  });
+}
+$('wdList').innerHTML=WITHDRAWALS.map(function(w){
+  return '<button class="wd-item" data-id="'+w.id+'"><span class="wi"><b>'+w.id+'</b>'
+    +'<small>'+w.method+' · '+w.date+'</small></span>'
+    +'<span class="wa">$'+w.amount.toFixed(2)+'<br><span class="status '+w.cls+'">'+w.status+'</span></span></button>';
+}).join('');
+Array.prototype.forEach.call(document.querySelectorAll('.wd-item'),function(el){
+  el.addEventListener('click',function(){
+    var w=WITHDRAWALS.filter(function(x){return x.id===el.dataset.id})[0];
+    $('trackInput').value=w.id;$('trackErr').style.display='none';renderTracker(w);
+  });
+});
+$('trackForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var id=$('trackInput').value.trim().toUpperCase().replace(/^#/,'');
+  var w=WITHDRAWALS.filter(function(x){return x.id===id})[0];
+  if(!w){var er=$('trackErr');er.textContent='Tracking ID not found — try an ID like HB-WD-9041.';er.style.display='block';return}
+  $('trackErr').style.display='none';renderTracker(w);
+  toast(w.id+' found — status: '+w.status);
+});
+renderTracker(WITHDRAWALS[1]);
+
+/* ---------- payment proofs (sample/demo data) ---------- */
+var PROOFS=[
+ ['Ahmed R.','Pakistan · PK',47.82,'Binance Pay','10 Dec 2026','BNP-88412047','linear-gradient(135deg,#ffc531,#ff8a00)'],
+ ['Sarah M.','United States · US',184.30,'PayPal','10 Dec 2026','PP-7XK20491','linear-gradient(135deg,#22d3ee,#8b5cf6)'],
+ ['Usman K.','Pakistan · PK',32.50,'USDT · TRC20','10 Dec 2026','TXa91f…c204','linear-gradient(135deg,#34d399,#22d3ee)'],
+ ['Priya S.','India · IN',58.75,'Binance Pay','9 Dec 2026','BNP-88397710','linear-gradient(135deg,#ec4899,#8b5cf6)'],
+ ['James W.','United Kingdom · UK',96.40,'PayPal','9 Dec 2026','PP-9QM88120','linear-gradient(135deg,#8b5cf6,#ec4899)'],
+ ['Fatima Z.','Pakistan · PK',12.00,'Airtm','9 Dec 2026','AIR-552018','linear-gradient(135deg,#ff8a00,#ec4899)'],
+ ['Rahul V.','India · IN',25.60,'USDT · TRC20','8 Dec 2026','TX7be2…91ad','linear-gradient(135deg,#22d3ee,#34d399)'],
+ ['Emma L.','Canada · CA',73.15,'Binance Pay','8 Dec 2026','BNP-88312055','linear-gradient(135deg,#f59e0b,#ec4899)'],
+ ['Bilal A.','Pakistan · PK',18.20,'Binance Pay','8 Dec 2026','BNP-88290412','linear-gradient(135deg,#8b5cf6,#22d3ee)']
+];
+function initials(n){return n.split(' ').map(function(x){return x[0]}).join('').slice(0,2).toUpperCase()}
+function renderProofs(filter){
+  var list=PROOFS.filter(function(p){return filter==='All'||p[3]===filter});
+  $('proofGrid').innerHTML=list.map(function(p){
+    return '<article class="proof"><div class="proof-top">'
+      +'<span class="proof-av" style="background:'+p[6]+'">'+initials(p[0])+'</span>'
+      +'<span><b>'+p[0]+'</b><small>'+p[1]+'</small></span>'
+      +'<span class="paid-badge">✓ PAID</span></div>'
+      +'<div class="proof-amt">$'+p[2].toFixed(2)+'</div>'
+      +'<div class="proof-method">'+p[3]+'</div>'
+      +'<div class="proof-rows"><div><span>Date</span><b>'+p[4]+'</b></div>'
+      +'<div><span>Transaction ID</span><b>'+p[5]+'</b></div>'
+      +'<div><span>Verify</span><button class="tx-copy" data-tx="'+p[5]+'">Copy TX ID</button></div></div></article>';
+  }).join('')||'<p class="demo-note">No payments for this method yet.</p>';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-tx]'),function(b){
+    b.addEventListener('click',function(){copyText(b.dataset.tx,'Transaction ID copied ✓')});
+  });
+}
+renderProofs('All');
+Array.prototype.forEach.call(document.querySelectorAll('#proofChips .chip'),function(c){
+  c.addEventListener('click',function(){
+    document.querySelectorAll('#proofChips .chip').forEach(function(x){x.classList.remove('on')});
+    c.classList.add('on');renderProofs(c.dataset.filter);
+  });
+});
+
+/* ---------- leaderboard + live feed (demo) ---------- */
+var LEADERS=[
+ ['Sarah M.','United States',48210,612.40],['James W.','United Kingdom',39880,498.15],
+ ['Ahmed R.','Pakistan',52140,431.90],['Priya S.','India',44760,388.25],['Emma L.','Canada',31240,356.80]
+];
+$('lbList').innerHTML=LEADERS.map(function(l,i){
+  return '<div class="lb-row"><span class="rank r'+(i+1)+'">'+(i+1)+'</span>'
+    +'<span class="who2"><b>'+l[0]+'</b><small>'+l[1]+' · '+l[2].toLocaleString('en-US')+' paid views</small></span>'
+    +'<span class="lb-earn"><b>$'+l[3].toFixed(2)+'</b><small>this month</small></span></div>';
+}).join('');
+var FEED=[
+ ['#34d399','<b>Ahmed R.</b> withdrew <span class="money">$47.82</span> via Binance Pay'],
+ ['#ffc531','New paid view from the US on <b>hb99.link/yt-video</b> — <span class="money">+$0.007</span>'],
+ ['#22d3ee','<b>Sarah M.</b> created a new link: hb99.link/sarah-tips'],
+ ['#ec4899','<b>Usman K.</b> earned <span class="money">$2.40</span> from referrals'],
+ ['#8b5cf6','<b>Priya S.</b> withdrew <span class="money">$58.75</span> — Paid ✓'],
+ ['#34d399','<b>Fatima Z.</b> joined and claimed the <span class="money">$1 bonus</span>'],
+ ['#ffc531','Paid view from the UK on <b>hb99.link/health-tips</b> — <span class="money">+$0.005</span>']
+];
+var feedIdx=0;
+function feedItem(f,when){
+  return '<div class="feed-item"><span class="fdot" style="background:'+f[0]+'"></span><span>'+f[1]+'<small>'+when+'</small></span></div>';
+}
+$('liveFeed').innerHTML=FEED.slice(0,4).map(function(f,i){return feedItem(f,['just now','2 min ago','5 min ago','9 min ago'][i])}).join('');
+feedIdx=4;
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  setInterval(function(){
+    var box=$('liveFeed');if(!box)return;
+    var tmp=document.createElement('div');tmp.innerHTML=feedItem(FEED[feedIdx%FEED.length],'just now');
+    box.insertBefore(tmp.firstChild,box.firstChild);
+    while(box.children.length>5)box.removeChild(box.lastChild);
+    feedIdx++;
+  },6000);
+}
+
+/* ---------- power tools ---------- */
+$('massBtn').addEventListener('click',function(){
+  var lines=$('massInput').value.split('\n').map(function(s){return s.trim()}).filter(Boolean);
+  if(!lines.length){toast('Please paste at least one URL — one per line.');return}
+  var made=lines.slice(0,20).map(function(u){
+    if(!/^https?:\/\//i.test(u))u='https://'+u;
+    var slug=Math.random().toString(36).slice(2,8);
+    myLinks.unshift({slug:slug,title:'Bulk link',dest:u.replace(/^https?:\/\//,''),views:0,earn:0});
+    return 'https://hb99.link/'+slug;
+  });
+  renderLinks();
+  $('massOut').innerHTML=made.map(function(m){
+    return '<div class="mass-row"><b>'+m.replace('https://','')+'</b>'
+      +'<button class="copy-mini" data-mcopy="'+m+'">Copy</button></div>';
+  }).join('')+'<button class="btn btn-ghost" id="massCopyAll" style="width:100%">Copy All Links ('+made.length+')</button>';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-mcopy]'),function(b){
+    b.addEventListener('click',function(){copyText(b.dataset.mcopy,'Link copied ✓')});
+  });
+  $('massCopyAll').addEventListener('click',function(){copyText(made.join('\n'),'All '+made.length+' links copied ✓')});
+  toast(made.length+' links created ✓');
+});
+$('scriptCopy').addEventListener('click',function(){
+  copyText('<script src="https://hb99.link/fullpage.js" data-user="habik99" data-delay="5"><\/script>','Full Page Script copied ✓');
+});
+
+/* auth modal */
+var authMode='signup';
+function openAuth(mode){
+  authMode=mode;syncAuth();
+  $('authModal').classList.add('show');
+  $('authDone').style.display='none';
+}
+function closeAuth(){$('authModal').classList.remove('show')}
+function syncAuth(){
+  var s=authMode==='signup';
+  $('authTitle').textContent=s?'Create Your Free Account':'Welcome Back';
+  $('authSub').textContent=s?'Get started in 10 seconds — no card required':'Log in to your publisher dashboard';
+  $('nameField').style.display=s?'flex':'none';
+  $('authBtn').textContent=s?'Create Account + Claim $1 Bonus':'Log In';
+  $('authSwitchText').textContent=s?'Already have an account?':'New to HB Link 99?';
+  $('authSwitch').textContent=s?'Log in':'Join free';
+}
+$('authSwitch').addEventListener('click',function(){
+  authMode=authMode==='signup'?'login':'signup';syncAuth();
+});
+$('authModal').addEventListener('click',function(e){if(e.target===this)closeAuth()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAuth()});
+$('authForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=$('authName').value.trim();
+  var d=$('authDone');d.style.display='block';
+  d.textContent=authMode==='signup'
+    ?'Demo: account created'+(name?', '+name:'')+' — your $1 bonus has been added ✓'
+    :'Demo: logged in — opening your dashboard ✓';
+  setTimeout(function(){closeAuth();
+    document.getElementById('dashboard').scrollIntoView({behavior:'smooth'})},1400);
+});
+</script>
+</body>
+</html>
